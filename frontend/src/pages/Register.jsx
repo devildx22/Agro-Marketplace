@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import api from '../services/api'
+import { getAuthenticatedUser, getDashboardPath } from '../utils/auth'
 
 const inputClass = 'mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100'
 
 function Register() {
+  const storedUser = getAuthenticatedUser()
   const [role, setRole] = useState('farmer')
   const [form, setForm] = useState({
     name: '',
@@ -51,6 +53,10 @@ function Register() {
   const businessAddress = role === 'farmer' ? 'Farm Address' : 'Retail Address'
   const businessNameField = role === 'farmer' ? 'farmName' : 'retailShopName'
   const businessAddressField = role === 'farmer' ? 'farmAddress' : 'retailAddress'
+
+  if (storedUser) {
+    return <Navigate to={getDashboardPath(storedUser.role)} replace />
+  }
 
   return (
     <section className="mx-auto max-w-3xl">

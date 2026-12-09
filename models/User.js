@@ -5,6 +5,8 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   phone: { type: String, required: true, trim: true },
   password: { type: String, required: true },
+  resetOtp: { type: String, default: null, select: false },
+  resetOtpExpires: { type: Date, default: null, select: false },
   role: { type: String, enum: ['farmer', 'buyer', 'admin'], required: true },
   status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
   farmName: { type: String, default: '' },

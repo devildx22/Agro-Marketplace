@@ -37,13 +37,12 @@ function AdminDashboard() {
     setError('')
     try {
       const { data: updatedUser } = await api.put(`/admin/users/${userId}/status`, { status })
-      setUsers((currentUsers) => (
-        filter === 'all'
-          ? currentUsers.map((user) => user._id === userId ? updatedUser : user)
-          : status === filter
-            ? currentUsers.map((user) => user._id === userId ? updatedUser : user)
-            : currentUsers.filter((user) => user._id !== userId)
-      ))
+      setUsers((currentUsers) => {
+        if (filter !== 'all' && updatedUser.status !== filter) {
+          return currentUsers.filter((user) => user._id !== userId)
+        }
+        return currentUsers.map((user) => user._id === userId ? updatedUser : user)
+      })
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'Unable to update registration status.')
     } finally {

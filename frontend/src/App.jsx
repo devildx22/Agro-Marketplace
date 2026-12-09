@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import AdminDashboard from './pages/AdminDashboard'
-import BuyerDashboard from './pages/BuyerDashboard'
 import FarmerDashboard from './pages/FarmerDashboard'
 import Login from './pages/Login'
 import Register from './pages/Register'
+
+const BuyerDashboard = lazy(() => import('./pages/BuyerDashboard'))
 
 function getStoredUser() {
   try {
@@ -30,36 +31,38 @@ function App() {
       <div className="min-h-screen bg-emerald-50/60 text-slate-800">
         <Navbar user={user} onLogout={() => setUser(null)} />
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <Routes>
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            <Route path="/login" element={<Login onLogin={setUser} />} />
-            <Route path="/register" element={<Register />} />
-            <Route
-              path="/admin"
-              element={
-                <ProtectedRoute user={user} role="admin">
-                  <AdminDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/farmer"
-              element={
-                <ProtectedRoute user={user} role="farmer">
-                  <FarmerDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/buyer"
-              element={
-                <ProtectedRoute user={user} role="buyer">
-                  <BuyerDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <Suspense fallback={<p className="py-16 text-center text-slate-500">Loading marketplace workspace…</p>}>
+            <Routes>
+              <Route path="/" element={<Navigate to="/login" replace />} />
+              <Route path="/login" element={<Login onLogin={setUser} />} />
+              <Route path="/register" element={<Register />} />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute user={user} role="admin">
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/farmer"
+                element={
+                  <ProtectedRoute user={user} role="farmer">
+                    <FarmerDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/buyer"
+                element={
+                  <ProtectedRoute user={user} role="buyer">
+                    <BuyerDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </main>
       </div>
     </BrowserRouter>

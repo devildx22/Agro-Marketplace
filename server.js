@@ -8,6 +8,8 @@ const bcrypt = require('bcryptjs');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const orderRoutes = require('./routes/orderRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
+const priceTrendRoutes = require('./routes/priceTrendRoutes');
 const { protect } = require('./middleware/authMiddleware');
 
 const app = express();
@@ -19,6 +21,8 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/price-trends', priceTrendRoutes);
 
 async function seedDefaultAdmin() {
   const adminExists = await User.exists({ email: 'admin@agromarket.com' });

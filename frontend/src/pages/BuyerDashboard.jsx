@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Circle, MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet'
 import DeliveryTimeline from '../components/DeliveryTimeline'
+import ReviewModal from '../components/ReviewModal'
 import api from '../services/api'
 import {
   buyerPin,
@@ -61,6 +62,26 @@ function BuyerDashboard() {
   const [searching, setSearching] = useState(false)
   const [refreshingOrders, setRefreshingOrders] = useState(false)
   const [orderingListingId, setOrderingListingId] = useState('')
+  const [reviewInfo, setReviewInfo] = useState({})
+  const [reviewTarget, setReviewTarget] = useState(null)
+
+  useEffect(() => {
+    api.get('/reviews/my-orders')
+      .then(({ data }) => setReviewInfo(Object.fromEntries(data.orders.map((item) => [item.id, item]))))
+      .catch(() => {})
+  }, [orders])
+
+  async function openReview(order, info) {
+    let existing = null
+    if (info?.reviewAction === 'REVIEWED') {
+      try {
+        existing = (await api.get(`/reviews/order/${order._id}`)).data
+      } catch {
+        existing = null
+      }
+    }
+    setReviewTarget({ order, existing })
+  }
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -430,9 +451,32 @@ function BuyerDashboard() {
                         <p className="mt-1 text-sm text-slate-600">Farmer: <span className="font-semibold text-slate-800">{order.farmerName}</span></p>
                         <p className="mt-1 text-sm text-slate-500">{order.distanceKm.toFixed(1)} km delivery distance</p>
                       </div>
-                      <button type="button" onClick={() => setRouteOrder(route)} className="h-fit rounded-lg border border-emerald-200 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
-                        View Route Map
-                      </button>
+                      <div className="flex h-fit flex-col items-stretch gap-2">
+                        <button type="button" onClick={() => setRouteOrder(route)} className="rounded-lg border border-emerald-200 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+                          View Route Map
+                        </button>
+                        {(() => {
+                          const info = reviewInfo[order._id]
+                          if (order.deliveryStatus !== 'Delivered') {
+                            return (
+                              <>
+                                <button type="button" disabled className="cursor-not-allowed rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-400">Rate this order</button>
+                                <p className="text-center text-xs text-slate-500">Available after delivery</p>
+                              </>
+                            )
+                          }
+                          if (info?.reviewAction === 'REVIEWED') {
+                            return (
+                              <button type="button" onClick={() => openReview(order, info)} className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-700">
+                                {'★'.repeat(info.yourRating)}{'☆'.repeat(5 - info.yourRating)} Edit review
+                              </button>
+                            )
+                          }
+                          return (
+                            <button type="button" onClick={() => openReview(order, info)} className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Rate this order</button>
+                          )
+                        })()}
+                      </div>
                     </div>
                     <div className="mt-5">
                       <DeliveryTimeline status={order.deliveryStatus} updatedAt={order.updatedAt} />
@@ -443,6 +487,15 @@ function BuyerDashboard() {
             </div>
           )}
         </div>
+      )}
+
+      {reviewTarget && (
+        <ReviewModal
+          order={reviewTarget.order}
+          existing={reviewTarget.existing}
+          onClose={() => setReviewTarget(null)}
+          onSaved={() => { setReviewTarget(null); refreshOrders() }}
+        />
       )}
 
       {routeOrder && (

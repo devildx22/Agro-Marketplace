@@ -1,0 +1,65 @@
+import { Link, useNavigate } from 'react-router-dom'
+
+const dashboardPaths = {
+  admin: '/admin',
+  farmer: '/farmer',
+  buyer: '/buyer',
+}
+
+function Navbar({ user, onLogout }) {
+  const navigate = useNavigate()
+
+  function logout() {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    onLogout()
+    navigate('/login')
+  }
+
+  return (
+    <header className="border-b border-emerald-100 bg-white">
+      <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex items-center gap-3 font-bold tracking-tight text-emerald-900">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-700 text-lg text-white">A</span>
+          <span className="text-lg">Agro Marketplace</span>
+        </Link>
+        <div className="flex items-center gap-3">
+          {user ? (
+            <>
+              <Link
+                to={dashboardPaths[user.role] || '/'}
+                className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
+              >
+                Dashboard
+              </Link>
+              <div className="hidden items-center gap-2 sm:flex">
+                <span className="text-sm font-medium text-slate-700">{user.name}</span>
+                <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold capitalize text-emerald-800">
+                  {user.role}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={logout}
+                className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50">
+                Login
+              </Link>
+              <Link to="/register" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">
+                Register
+              </Link>
+            </>
+          )}
+        </div>
+      </nav>
+    </header>
+  )
+}
+
+export default Navbar

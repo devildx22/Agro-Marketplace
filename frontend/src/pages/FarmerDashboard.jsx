@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import DeliveryTimeline from '../components/DeliveryTimeline'
+import FarmerReviews from '../components/FarmerReviews'
 import ListingModal from '../components/ListingModal'
 import PriceTrends from '../components/PriceTrends'
 import api from '../services/api'
@@ -123,6 +124,7 @@ function FarmerDashboard() {
           ['listings', 'Product Listings'],
           ['orders', `Incoming Orders${orders.length ? ` (${orders.length})` : ''}`],
           ['trends', 'Price Trends'],
+          ['reviews', 'My Reviews'],
         ].map(([tab, title]) => (
           <button
             key={tab}
@@ -139,7 +141,9 @@ function FarmerDashboard() {
 
       {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
 
-      {activeTab === 'trends' ? (
+      {activeTab === 'reviews' ? (
+        <FarmerReviews farmerId={profile._id} />
+      ) : activeTab === 'trends' ? (
         <PriceTrends />
       ) : activeTab === 'listings' ? (
         <div className="pt-6">

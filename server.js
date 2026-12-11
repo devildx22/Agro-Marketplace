@@ -7,6 +7,7 @@ const User = require('./models/User');
 const bcrypt = require('bcryptjs');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 
 const app = express();
 const PORT = 1353;
@@ -16,6 +17,7 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/orders', orderRoutes);
 
 mongoose.connect('mongodb+srv://rifatfarzadazad9_db_user:0nIpQtFYUagcsC9I@cluster0.6xxv5oi.mongodb.net/agro_marketplace')
   .then(async () => {

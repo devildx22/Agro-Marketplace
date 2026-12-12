@@ -32,6 +32,16 @@ function Navbar({ user, onLogout }) {
               >
                 Dashboard
               </Link>
+              {user.role === 'buyer' && (
+                <>
+                  <Link to="/buyer/browse" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+                    Browse
+                  </Link>
+                  <Link to="/buyer/cart" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+                    Cart
+                  </Link>
+                </>
+              )}
               <div className="hidden items-center gap-2 sm:flex">
                 <span className="text-sm font-medium text-slate-700">{user.name}</span>
                 <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold capitalize text-emerald-800">

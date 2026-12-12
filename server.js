@@ -7,6 +7,9 @@ const User = require('./models/User');
 const bcrypt = require('bcryptjs');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const cartRoutes = require('./routes/cartRoutes');         // NEW
+const orderRoutes = require('./routes/orderRoutes');       // NEW
+const earningsRoutes = require('./routes/earningsRoutes'); // NEW
 
 const app = express();
 const PORT = 1353;
@@ -16,8 +19,11 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/cart', cartRoutes);         // NEW
+app.use('/api/orders', orderRoutes);      // NEW
+app.use('/api/earnings', earningsRoutes); // NEW
 
-mongoose.connect('mongodb+srv://rifatfarzadazad9_db_user:0nIpQtFYUagcsC9I@cluster0.6xxv5oi.mongodb.net/agro_marketplace')
+mongoose.connect('YOUR_MONGODB_CONNECTION_STRING_HERE')
   .then(async () => {
     console.log('Connected to MongoDB');
     const adminExists = await User.exists({ email: 'admin@agromarket.com' });
@@ -125,6 +131,12 @@ app.get('/api/listings/search/filter', async (req, res) => {
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
+});
+
+// NEW: error handler (must be after all routes, before listen)
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ message: 'Server error.' });
 });
 
 app.listen(PORT, () => {

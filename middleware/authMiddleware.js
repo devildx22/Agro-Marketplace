@@ -41,4 +41,19 @@ function adminOnly(req, res, next) {
   return next();
 }
 
-module.exports = { JWT_SECRET, protect, adminOnly };
+function buyerOnly(req, res, next) {
+  if (req.user?.role !== 'buyer') {
+    return res.status(403).json({ message: 'Buyer access required.' });
+  }
+  return next();
+}
+
+function farmerOnly(req, res, next) {
+  if (req.user?.role !== 'farmer') {
+    return res.status(403).json({ message: 'Farmer access required.' });
+  }
+  return next();
+}
+
+module.exports = { JWT_SECRET, protect, adminOnly, buyerOnly, farmerOnly };
+

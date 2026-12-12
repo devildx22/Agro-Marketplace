@@ -1,13 +1,10 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { getAuthenticatedUser, getDashboardPath } from '../utils/auth'
 
-const dashboardPaths = {
-  admin: '/admin',
-  farmer: '/farmer',
-  buyer: '/buyer',
-}
-
-function Navbar({ user, onLogout }) {
+function Navbar({ onLogout }) {
   const navigate = useNavigate()
+  const location = useLocation()
+  const user = getAuthenticatedUser()
 
   function logout() {
     localStorage.removeItem('token')
@@ -19,7 +16,7 @@ function Navbar({ user, onLogout }) {
   return (
     <header className="border-b border-emerald-100 bg-white">
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3 font-bold tracking-tight text-emerald-900">
+        <Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined} className="flex items-center gap-3 font-bold tracking-tight text-emerald-900">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-700 text-lg text-white">A</span>
           <span className="text-lg">Agro Marketplace</span>
         </Link>
@@ -27,7 +24,7 @@ function Navbar({ user, onLogout }) {
           {user ? (
             <>
               <Link
-                to={dashboardPaths[user.role] || '/'}
+                to={getDashboardPath(user.role)}
                 className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
               >
                 Dashboard

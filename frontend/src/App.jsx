@@ -6,6 +6,8 @@ import BuyerDashboard from './pages/BuyerDashboard'
 import FarmerDashboard from './pages/FarmerDashboard'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import BrowseProduce from './pages/BrowseProduce'
+import Cart from './pages/Cart'
 
 function getStoredUser() {
   try {
@@ -55,6 +57,22 @@ function App() {
               element={
                 <ProtectedRoute user={user} role="buyer">
                   <BuyerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/buyer/browse"
+              element={
+                <ProtectedRoute user={user} role="buyer">
+                  <BrowseProduce />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/buyer/cart"
+              element={
+                <ProtectedRoute user={user} role="buyer">
+                  <Cart />
                 </ProtectedRoute>
               }
             />

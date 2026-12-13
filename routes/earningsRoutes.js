@@ -7,7 +7,6 @@ router.use(protect, farmerOnly);
 
 const round2 = (n) => Math.round(n * 100) / 100;
 
-// GET /api/earnings/summary: gross, commission, net pending
 router.get('/summary', async (req, res) => {
   const [s] = await Transaction.aggregate([
     { $match: { farmerId: req.user._id.toString() } },
@@ -38,7 +37,6 @@ router.get('/summary', async (req, res) => {
   });
 });
 
-// GET /api/earnings/transactions: ledger rows (newest first)
 router.get('/transactions', async (req, res) => {
   const transactions = await Transaction
     .find({ farmerId: req.user._id.toString() })

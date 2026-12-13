@@ -1,8 +1,8 @@
 const mongoose = require('mongoose');
 
 const transactionSchema = new mongoose.Schema({
-  farmerId: { type: String, required: true, index: true }, // matches Produce.farmerId (String)
-  order: { type: mongoose.Schema.Types.ObjectId, ref: 'Order', required: true },
+  farmerId: { type: String, required: true, index: true },
+  order: { type: mongoose.Schema.Types.ObjectId, ref: 'CartOrder', required: true },
   buyerName: { type: String, required: true },
   items: [{
     cropType: String,

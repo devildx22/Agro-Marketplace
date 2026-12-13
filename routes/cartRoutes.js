@@ -9,7 +9,6 @@ router.use(protect, buyerOnly);
 
 const round2 = (n) => Math.round(n * 100) / 100;
 
-// Builds the cart response with live prices and totals
 async function buildCartResponse(buyerId) {
   const cart = await Cart.findOne({ buyer: buyerId }).populate('items.produce');
   const items = [];
@@ -17,7 +16,7 @@ async function buildCartResponse(buyerId) {
 
   for (const item of cart?.items || []) {
     const p = item.produce;
-    if (!p) continue; // listing was deleted by the farmer
+    if (!p) continue;
     const lineTotal = round2(p.pricePerKg * item.quantityKg);
     totalAmount += lineTotal;
     items.push({
@@ -45,12 +44,10 @@ function validQuantity(q) {
   return typeof q === 'number' && Number.isFinite(q) && q > 0;
 }
 
-// GET /api/cart: view cart with totals
 router.get('/', async (req, res) => {
   res.status(200).json(await buildCartResponse(req.user._id));
 });
 
-// POST /api/cart/items: add produce (adds to quantity if already in cart)
 router.post('/items', async (req, res) => {
   const { produceId, quantityKg } = req.body || {};
   if (!mongoose.isValidObjectId(produceId)) {
@@ -80,7 +77,6 @@ router.post('/items', async (req, res) => {
   res.status(200).json(await buildCartResponse(req.user._id));
 });
 
-// PUT /api/cart/items/:produceId: set an exact quantity
 router.put('/items/:produceId', async (req, res) => {
   const { quantityKg } = req.body || {};
   const { produceId } = req.params;
@@ -106,7 +102,6 @@ router.put('/items/:produceId', async (req, res) => {
   res.status(200).json(await buildCartResponse(req.user._id));
 });
 
-// DELETE /api/cart/items/:produceId: remove one item
 router.delete('/items/:produceId', async (req, res) => {
   const { produceId } = req.params;
   if (!mongoose.isValidObjectId(produceId)) {
@@ -121,7 +116,6 @@ router.delete('/items/:produceId', async (req, res) => {
   res.status(200).json(await buildCartResponse(req.user._id));
 });
 
-// DELETE /api/cart: clear the whole cart
 router.delete('/', async (req, res) => {
   await Cart.findOneAndUpdate({ buyer: req.user._id }, { items: [] });
   res.status(200).json(await buildCartResponse(req.user._id));

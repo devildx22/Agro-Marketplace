@@ -12,7 +12,7 @@ const orderSchema = new mongoose.Schema({
   totalPrice: { type: Number, required: true },
   status: {
     type: String,
-    enum: ['Pending', 'Approved', 'Canceled'],
+    enum: ['Pending', 'Approved', 'Rejected', 'Canceled'],
     default: 'Pending'
   }
 }, { timestamps: true });

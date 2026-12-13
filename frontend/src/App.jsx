@@ -6,8 +6,11 @@ import BuyerDashboard from './pages/BuyerDashboard'
 import FarmerDashboard from './pages/FarmerDashboard'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import ForgotPassword from './pages/ForgotPassword'
+import LandingPage from './pages/LandingPage'
 import BrowseProduce from './pages/BrowseProduce'
 import Cart from './pages/Cart'
+import FarmerEarnings from './pages/FarmerEarnings'
 
 function getStoredUser() {
   try {
@@ -33,9 +36,10 @@ function App() {
         <Navbar user={user} onLogout={() => setUser(null)} />
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <Routes>
-            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<Login onLogin={setUser} />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route
               path="/admin"
               element={
@@ -49,6 +53,14 @@ function App() {
               element={
                 <ProtectedRoute user={user} role="farmer">
                   <FarmerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/farmer/earnings"
+              element={
+                <ProtectedRoute user={user} role="farmer">
+                  <FarmerEarnings />
                 </ProtectedRoute>
               }
             />

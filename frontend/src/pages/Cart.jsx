@@ -4,7 +4,6 @@ import { checkout, clearCart, getCart, removeCartItem, updateCartItem } from '..
 
 const money = (n) => `৳${Number(n || 0).toFixed(2)}`
 
-// Edits locally while typing, sends the update when the field loses focus or Enter is pressed
 function QuantityInput({ value, max, disabled, onCommit }) {
   const [draft, setDraft] = useState(String(value))
 
@@ -57,7 +56,6 @@ function Cart() {
       })
   }, [navigate])
 
-  // Runs a cart request that returns the updated cart
   async function mutate(request) {
     setBusy(true)
     setError('')
@@ -91,7 +89,6 @@ function Cart() {
   if (!cart && error) return <p role="alert" className="rounded-xl bg-rose-50 p-4 text-rose-800">{error}</p>
   if (!cart) return <p className="text-center text-slate-500">Loading your cart…</p>
 
-  // Group items by farmer
   const groups = cart.items.reduce((acc, item) => {
     (acc[item.farmerId] ||= { farmerName: item.farmerName, items: [] }).items.push(item)
     return acc

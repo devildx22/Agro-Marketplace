@@ -8,7 +8,7 @@ function BrowseProduce() {
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
-  const [notice, setNotice] = useState(null) // { type: 'success' | 'error', text }
+  const [notice, setNotice] = useState(null)
   const [addingId, setAddingId] = useState(null)
 
   useEffect(() => {

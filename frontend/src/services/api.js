@@ -22,8 +22,8 @@ export const updateCartItem = (produceId, quantityKg) => api.put(`/cart/items/${
 export const removeCartItem = (produceId) => api.delete(`/cart/items/${produceId}`)
 export const clearCart = () => api.delete('/cart')
 
-// ---- Checkout / orders ----
-export const checkout = () => api.post('/orders/checkout')
+// ---- Checkout ----
+export const checkout = () => api.post('/checkout')
 
 // ---- Farmer earnings ----
 export const getEarningsSummary = () => api.get('/earnings/summary')

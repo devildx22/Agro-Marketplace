@@ -7,6 +7,9 @@ import ForgotPassword from './pages/ForgotPassword'
 import LandingPage from './pages/LandingPage'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import BrowseProduce from './pages/BrowseProduce'
+import Cart from './pages/Cart'
+import FarmerEarnings from './pages/FarmerEarnings'
 import { getAuthenticatedUser } from './utils/auth'
 
 const BuyerDashboard = lazy(() => import('./pages/BuyerDashboard'))
@@ -49,10 +52,34 @@ function App() {
                 }
               />
               <Route
+                path="/farmer/earnings"
+                element={
+                  <ProtectedRoute user={user} role="farmer">
+                    <FarmerEarnings />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
                 path="/buyer"
                 element={
                   <ProtectedRoute user={user} role="buyer">
                     <BuyerDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/buyer/browse"
+                element={
+                  <ProtectedRoute user={user} role="buyer">
+                    <BrowseProduce />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/buyer/cart"
+                element={
+                  <ProtectedRoute user={user} role="buyer">
+                    <Cart />
                   </ProtectedRoute>
                 }
               />

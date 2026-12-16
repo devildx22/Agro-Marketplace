@@ -10,6 +10,9 @@ const adminRoutes = require('./routes/adminRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const priceTrendRoutes = require('./routes/priceTrendRoutes');
+const cartRoutes = require('./routes/cartRoutes');
+const checkoutRoutes = require('./routes/checkoutRoutes');
+const earningsRoutes = require('./routes/earningsRoutes');
 const { protect } = require('./middleware/authMiddleware');
 
 const app = express();
@@ -23,6 +26,9 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/price-trends', priceTrendRoutes);
+app.use('/api/cart', cartRoutes);
+app.use('/api/checkout', checkoutRoutes);
+app.use('/api/earnings', earningsRoutes);
 
 async function seedDefaultAdmin() {
   const adminExists = await User.exists({ email: 'admin@agromarket.com' });
@@ -200,6 +206,10 @@ app.get('/api/listings/search/filter', async (req, res) => {
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ message: 'Server error.' });
+});
 
 app.listen(PORT, () => {
   console.log(`Agro Marketplace Server running on http://127.0.0.1:${PORT}`);

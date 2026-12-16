@@ -4,8 +4,8 @@ const produceSchema = new mongoose.Schema({
   farmerId: { type: String, required: true },
   farmerName: { type: String, required: true },
   cropType: { type: String, required: true },
-  quantityKg: { type: Number, required: true },
-  pricePerKg: { type: Number, required: true },
+  quantityKg: { type: Number, required: true, min: 0 },
+  pricePerKg: { type: Number, required: true, min: 0 },
   district: { type: String, required: true },
   location: {
     type: {
@@ -15,7 +15,16 @@ const produceSchema = new mongoose.Schema({
     },
     coordinates: {
       type: [Number], // [longitude, latitude]
-      required: true
+      required: true,
+      validate: {
+        validator: (coordinates) => coordinates.length === 2
+          && coordinates.every(Number.isFinite)
+          && coordinates[0] >= -180
+          && coordinates[0] <= 180
+          && coordinates[1] >= -90
+          && coordinates[1] <= 90,
+        message: 'Location coordinates must be [longitude, latitude] within valid geographic ranges.'
+      }
     }
   }
 }, { timestamps: true });

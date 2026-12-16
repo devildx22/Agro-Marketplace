@@ -1,15 +1,11 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import api from '../services/api'
-
-const dashboardPaths = {
-  admin: '/admin',
-  farmer: '/farmer',
-  buyer: '/buyer',
-}
+import { getAuthenticatedUser, getDashboardPath } from '../utils/auth'
 
 function Login({ onLogin }) {
   const navigate = useNavigate()
+  const storedUser = getAuthenticatedUser()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -25,12 +21,16 @@ function Login({ onLogin }) {
       localStorage.setItem('token', data.token)
       localStorage.setItem('user', JSON.stringify(data.user))
       onLogin(data.user)
-      navigate(dashboardPaths[data.user.role] || '/login', { replace: true })
+      navigate(getDashboardPath(data.user.role), { replace: true })
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'Unable to log in. Please try again.')
     } finally {
       setSubmitting(false)
     }
+  }
+
+  if (storedUser) {
+    return <Navigate to={getDashboardPath(storedUser.role)} replace />
   }
 
   return (
@@ -53,9 +53,15 @@ function Login({ onLogin }) {
             required
           />
         </label>
-        <label className="mt-5 block text-sm font-medium text-slate-700">
-          Password
+        <div className="mt-5">
+          <div className="flex items-center justify-between gap-3">
+            <label htmlFor="login-password" className="text-sm font-medium text-slate-700">Password</label>
+            <Link to="/forgot-password" className="text-xs font-semibold text-emerald-800 hover:underline">
+              Forgot password?
+            </Link>
+          </div>
           <input
+            id="login-password"
             className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100"
             type="password"
             value={password}
@@ -63,7 +69,7 @@ function Login({ onLogin }) {
             autoComplete="current-password"
             required
           />
-        </label>
+        </div>
         <button
           type="submit"
           disabled={submitting}

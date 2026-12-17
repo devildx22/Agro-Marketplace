@@ -1,10 +1,16 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { JWT_SECRET, protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
+
+function maskPhone(phone) {
+  if (phone.length <= 5) return '*'.repeat(phone.length);
+  return `${phone.slice(0, 3)}${'*'.repeat(phone.length - 5)}${phone.slice(-2)}`;
+}
 
 router.post('/register', async (req, res, next) => {
   const {
@@ -67,6 +73,71 @@ router.post('/register', async (req, res, next) => {
     if (error.name === 'ValidationError' || error.name === 'CastError') {
       return res.status(400).json({ message: error.message });
     }
+    return next(error);
+  }
+});
+
+router.post('/forgot-password', async (req, res, next) => {
+  const { email, phone } = req.body || {};
+  if (typeof email !== 'string' || !email.trim() || typeof phone !== 'string' || !phone.trim()) {
+    return res.status(400).json({ message: 'Email and phone number are required.' });
+  }
+
+  try {
+    const normalizedEmail = email.toLowerCase().trim();
+    const normalizedPhone = phone.trim();
+    const user = await User.findOne({ email: normalizedEmail, phone: normalizedPhone });
+    if (!user) {
+      return res.status(404).json({ message: 'No account found matching that email and phone number.' });
+    }
+
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    user.resetOtp = otp;
+    user.resetOtpExpires = new Date(Date.now() + 10 * 60 * 1000);
+    await user.save();
+
+    return res.status(200).json({
+      message: 'Verification code sent to your registered phone number.',
+      maskedPhone: maskPhone(user.phone),
+      demoOtp: otp
+    });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.post('/reset-password', async (req, res, next) => {
+  const { email, phone, otp, newPassword } = req.body || {};
+  if (
+    typeof email !== 'string' || !email.trim()
+    || typeof phone !== 'string' || !phone.trim()
+    || typeof otp !== 'string' || !otp.trim()
+    || typeof newPassword !== 'string' || newPassword.length < 6
+  ) {
+    return res.status(400).json({ message: 'Email, phone, a 6-digit code, and a password of at least 6 characters are required.' });
+  }
+
+  try {
+    const user = await User.findOne({
+      email: email.toLowerCase().trim(),
+      phone: phone.trim()
+    }).select('+resetOtp +resetOtpExpires');
+    if (!user) {
+      return res.status(404).json({ message: 'No account found matching that email and phone number.' });
+    }
+    if (!user.resetOtp || user.resetOtp !== otp.trim() || !user.resetOtpExpires || user.resetOtpExpires <= new Date()) {
+      return res.status(400).json({ message: 'Invalid or expired verification code.' });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    user.resetOtp = null;
+    user.resetOtpExpires = null;
+    await user.save();
+
+    return res.status(200).json({
+      message: 'Password reset successful! You can now sign in with your new password.'
+    });
+  } catch (error) {
     return next(error);
   }
 });

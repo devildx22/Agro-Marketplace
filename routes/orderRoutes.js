@@ -4,8 +4,7 @@ const Order = require('../models/Order');
 const Produce = require('../models/Produce');
 const User = require('../models/User');
 const { protect } = require('../middleware/authMiddleware');
-const { sendEmail } = require('../utils/sendEmail'); // Module 3 (Daud)
-
+const { sendEmail } = require('../utils/sendEmail'); 
 const router = express.Router();
 const deliveryStatuses = ['Pending', 'Processing', 'Dispatched', 'Delivered'];
 
@@ -28,7 +27,7 @@ function validCoordinates(coordinates) {
     && coordinates[1] >= -90 && coordinates[1] <= 90;
 }
 
-// Module 3: email a user by id, never block/fail the request
+//email a user by id, never block/fail the request
 function notifyUser(userId, subject, text) {
   if (!mongoose.isValidObjectId(userId)) return;
   User.findById(userId).select('email')
@@ -38,11 +37,6 @@ function notifyUser(userId, subject, text) {
 
 router.use(protect);
 
-// ==========================================
-// MODULE 1 (Daud): BULK ORDER PLACEMENT
-// POST /api/orders  Body: { listingId (or produceId), quantityKg }
-// Places a Pending order and locks the requested stock.
-// ==========================================
 router.post('/', async (req, res, next) => {
   if (req.user.role !== 'buyer') {
     return res.status(403).json({ message: 'Only buyers can place orders.' });
@@ -106,7 +100,6 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// GET /api/orders/my-orders - buyer: own orders, farmer: incoming orders
 router.get('/my-orders', async (req, res, next) => {
   if (!['buyer', 'farmer'].includes(req.user.role)) {
     return res.status(403).json({ message: 'Only buyers and farmers can view their orders.' });
@@ -120,12 +113,6 @@ router.get('/my-orders', async (req, res, next) => {
   }
 });
 
-// ==========================================
-// MODULE 2 (Daud): ORDER MANAGEMENT DASHBOARD
-// GET /api/orders/farmer-orders
-// PATCH /api/orders/:id/status { status: 'Approved' | 'Rejected' }
-// Rejecting restores the locked stock exactly once.
-// ==========================================
 router.get('/farmer-orders', async (req, res) => {
   if (req.user.role !== 'farmer') {
     return res.status(403).json({ message: 'Only farmers can manage incoming orders.' });
@@ -180,11 +167,6 @@ router.patch('/:id/status', async (req, res) => {
   }
 });
 
-// ==========================================
-// MODULE 3 (Daud): DIGITAL INVOICE
-// GET /api/orders/:id/invoice - printable HTML (Print -> Save as PDF)
-// Only the order's buyer/farmer, only for Approved orders.
-// ==========================================
 router.get('/:id/invoice', async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) {
     return res.status(400).json({ message: 'Invalid order.' });
@@ -214,7 +196,7 @@ Buyer: ${esc(order.buyerName)}<br>Farmer: ${esc(order.farmerName)}<br>Status: ${
   }
 });
 
-// Main branch: delivery status tracking (after farmer approval)
+// delivery status tracking (after farmer approval)
 router.put('/:id/status', async (req, res, next) => {
   const { deliveryStatus } = req.body || {};
   if (!deliveryStatuses.includes(deliveryStatus)) {

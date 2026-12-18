@@ -1,7 +1,5 @@
 const mongoose = require('mongoose');
 
-// Unified Order model: main branch delivery fields + Member 2 (Daud)
-// Module 1/2 bulk-order approval fields.
 const orderSchema = new mongoose.Schema({
   listingId: { type: mongoose.Schema.Types.ObjectId, ref: 'Produce', required: true },
   produceId: { type: mongoose.Schema.Types.ObjectId, ref: 'Produce' },
@@ -19,13 +17,11 @@ const orderSchema = new mongoose.Schema({
   buyerAddress: { type: String, default: '' },
   buyerCoordinates: { type: [Number], default: [] },
   distanceKm: { type: Number, default: 0 },
-  // Module 1/2 (Daud): farmer approval status
   status: {
     type: String,
     enum: ['Pending', 'Approved', 'Rejected', 'Canceled'],
     default: 'Pending'
   },
-  // Main branch: delivery tracking status
   deliveryStatus: {
     type: String,
     enum: ['Pending', 'Processing', 'Dispatched', 'Delivered'],

@@ -193,7 +193,6 @@ function BuyerDashboard() {
     }
   }
 
-  // Module 3 (Member 2 - Daud): printable invoice for Approved orders
   async function downloadInvoice(order) {
     try {
       const { data } = await api.get(`/orders/${order._id}/invoice`, { responseType: 'text' })

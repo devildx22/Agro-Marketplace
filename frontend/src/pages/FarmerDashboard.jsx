@@ -4,7 +4,7 @@ import DeliveryTimeline from '../components/DeliveryTimeline'
 import FarmerReviews from '../components/FarmerReviews'
 import ListingModal from '../components/ListingModal'
 import PriceTrends from '../components/PriceTrends'
-import WeatherForecast from '../components/WeatherForecast'
+import SubscriptionGate from '../components/SubscriptionGate'
 import api from '../services/api'
 
 const RouteMapModal = lazy(() => import('../components/RouteMapModal'))
@@ -120,8 +120,6 @@ function FarmerDashboard() {
         </div>
       </div>
 
-      <WeatherForecast coordinates={coordinates} />
-
       <div className="mt-6 flex gap-2 border-b border-emerald-100">
         {[
           ['listings', 'Product Listings'],
@@ -147,7 +145,7 @@ function FarmerDashboard() {
       {activeTab === 'reviews' ? (
         <FarmerReviews farmerId={profile._id} />
       ) : activeTab === 'trends' ? (
-        <PriceTrends />
+        <SubscriptionGate><PriceTrends /></SubscriptionGate>
       ) : activeTab === 'listings' ? (
         <div className="pt-6">
           <div className="grid gap-4 sm:grid-cols-3">

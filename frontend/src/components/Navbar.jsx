@@ -40,9 +40,16 @@ function Navbar({ onLogout }) {
                 </>
               )}
               {user.role === 'farmer' && (
-                <Link to="/farmer/earnings" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
-                  Earnings
-                </Link>
+                <>
+                  <Link to="/farmer/earnings" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+                    Earnings
+                  </Link>
+                  {/* ===== Payments & Subscriptions (Member 3) ===== */}
+                  <Link to="/farmer/subscription" className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+                    Subscription
+                  </Link>
+                  {/* ===== end Payments & Subscriptions ===== */}
+                </>
               )}
               <div className="hidden items-center gap-2 sm:flex">
                 <span className="text-sm font-medium text-slate-700">{user.name}</span>

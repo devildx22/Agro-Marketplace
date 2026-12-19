@@ -105,6 +105,11 @@ function Cart() {
 
       {error && <p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
       {success && <p role="status" className="mt-4 rounded-xl bg-emerald-100 p-3 text-sm text-emerald-900">{success}</p>}
+      {success && (
+        <Link to="/buyer/payments" className="mt-3 inline-block rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">
+          Pay for your order →
+        </Link>
+      )}
 
       {cart.items.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-emerald-100 bg-white p-8 text-center shadow-sm">

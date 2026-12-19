@@ -13,6 +13,8 @@ const priceTrendRoutes = require('./routes/priceTrendRoutes');
 const cartRoutes = require('./routes/cartRoutes');
 const checkoutRoutes = require('./routes/checkoutRoutes');
 const earningsRoutes = require('./routes/earningsRoutes');
+const weatherRoutes = require('./routes/weatherRoutes');
+const recommendationRoutes = require('./routes/recommendationRoutes');
 const { protect } = require('./middleware/authMiddleware');
 
 const app = express();
@@ -20,6 +22,25 @@ const PORT = 1353;
 
 app.use(cors());
 app.use(express.json());
+
+// ===== Payments & Subscriptions (Member 3) =====
+const paymentRoutes = require('./routes/paymentRoutes');
+const subscriptionRoutes = require('./routes/subscriptionRoutes');
+const { requireActiveSubscription } = require('./utils/subscription');
+app.use('/api/payments', paymentRoutes);
+app.use('/api/subscriptions', subscriptionRoutes);
+app.use('/api/price-trends', protect, requireActiveSubscription);
+// ===== end Payments & Subscriptions =====
+
+// ===== OTP (Member 3) =====
+const otpRoutes = require('./routes/otpRoutes');
+app.use('/api/otp', otpRoutes);
+// ===== end OTP =====
+
+// ===== Manual Payments (Member 3) =====
+const manualPaymentRoutes = require('./routes/manualPaymentRoutes');
+app.use('/api/manual-payments', manualPaymentRoutes);
+// ===== end Manual Payments =====
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
@@ -29,6 +50,8 @@ app.use('/api/price-trends', priceTrendRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/checkout', checkoutRoutes);
 app.use('/api/earnings', earningsRoutes);
+app.use('/api/weather', weatherRoutes);
+app.use('/api/recommendations', recommendationRoutes);
 
 async function seedDefaultAdmin() {
   const adminExists = await User.exists({ email: 'admin@agromarket.com' });

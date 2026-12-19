@@ -11,6 +11,12 @@ import BrowseProduce from './pages/BrowseProduce'
 import Cart from './pages/Cart'
 import FarmerEarnings from './pages/FarmerEarnings'
 import { getAuthenticatedUser } from './utils/auth'
+import Payments from './pages/Payments'
+import Subscription from './pages/Subscription'
+import PaymentResult from './pages/PaymentResult'
+import VerifyPhone from './pages/VerifyPhone'
+import ManualPayment from './pages/ManualPayment'
+import AdminPayments from './pages/AdminPayments'
 
 const BuyerDashboard = lazy(() => import('./pages/BuyerDashboard'))
 
@@ -83,6 +89,18 @@ function App() {
                   </ProtectedRoute>
                 }
               />
+              {/* ===== Payments & Subscriptions (Member 3) ===== */}
+              <Route path="/buyer/payments" element={<ProtectedRoute user={user} role="buyer"><Payments /></ProtectedRoute>} />
+              <Route path="/farmer/subscription" element={<ProtectedRoute user={user} role="farmer"><Subscription /></ProtectedRoute>} />
+              <Route path="/payment/result" element={<PaymentResult />} />
+              {/* ===== end Payments & Subscriptions ===== */}
+              {/* ===== OTP (Member 3) ===== */}
+              <Route path="/verify-phone" element={<VerifyPhone />} />
+              {/* ===== end OTP ===== */}
+              {/* ===== Manual Payments (Member 3) ===== */}
+              <Route path="/pay/manual" element={<ProtectedRoute user={user}><ManualPayment /></ProtectedRoute>} />
+              <Route path="/admin/payments" element={<ProtectedRoute user={user} role="admin"><AdminPayments /></ProtectedRoute>} />
+              {/* ===== end Manual Payments ===== */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

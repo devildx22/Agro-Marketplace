@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { getEarningsSummary, getEarningsTransactions } from '../services/api'
 
 const money = (n) => `৳${Number(n || 0).toFixed(2)}`
@@ -29,6 +29,12 @@ function FarmerEarnings() {
   return (
     <section className="mx-auto max-w-5xl">
       <h1 className="text-3xl font-bold text-emerald-900">Earnings &amp; transactions</h1>
+
+      {/* ===== Payments & Subscriptions (Member 3) ===== */}
+      <Link to="/farmer/subscription" className="mt-2 inline-block text-sm font-semibold text-emerald-800 hover:underline">
+        Premium subscription (unlock Price Trends) →
+      </Link>
+      {/* ===== end Payments & Subscriptions ===== */}
 
       {error && <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
 

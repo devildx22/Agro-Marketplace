@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Circle, MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet'
 import DeliveryTimeline from '../components/DeliveryTimeline'
 import ReviewModal from '../components/ReviewModal'
+import CropRecommendations from '../components/CropRecommendations'
 import api from '../services/api'
 import {
   buyerPin,
@@ -282,6 +283,12 @@ function BuyerDashboard() {
 
       {activeTab === 'search' ? (
         <div className="pt-6">
+          <CropRecommendations
+            onPick={(cropType) => {
+              setFilters((current) => ({ ...current, cropType }))
+              setToast(`Crop set to ${cropType}. Press Search nearby to see listings.`)
+            }}
+          />
           <form onSubmit={searchProduce} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <label className="text-xs font-semibold text-slate-600">

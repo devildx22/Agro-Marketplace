@@ -4,6 +4,7 @@ import DeliveryTimeline from '../components/DeliveryTimeline'
 import FarmerReviews from '../components/FarmerReviews'
 import ListingModal from '../components/ListingModal'
 import PriceTrends from '../components/PriceTrends'
+import WeatherForecast from '../components/WeatherForecast'
 import api from '../services/api'
 
 const RouteMapModal = lazy(() => import('../components/RouteMapModal'))
@@ -118,6 +119,8 @@ function FarmerDashboard() {
           </p>
         </div>
       </div>
+
+      <WeatherForecast coordinates={coordinates} />
 
       <div className="mt-6 flex gap-2 border-b border-emerald-100">
         {[

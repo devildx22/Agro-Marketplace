@@ -6,6 +6,7 @@ const router = express.Router();
 
 router.use(protect, adminOnly);
 
+// Member-1, Rifat (Shared Admin - User Listing & Approval/Rejection API)
 router.get('/users', async (req, res, next) => {
   const { status } = req.query;
   if (status && !['pending', 'approved', 'rejected'].includes(status)) {

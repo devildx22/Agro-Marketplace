@@ -1,5 +1,6 @@
 const statuses = ['Pending', 'Processing', 'Dispatched', 'Delivered']
 
+// Member-1, Rifat (Module 3B - 4-Stage Delivery Tracking Timeline Component)
 function DeliveryTimeline({ status, updatedAt }) {
   const activeIndex = statuses.indexOf(status)
 

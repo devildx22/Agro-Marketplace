@@ -1,4 +1,9 @@
-require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+// Member-1, Rifat (DNS Fix, Express Setup & MongoDB Connection)
+try {
+  require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+} catch (error) {
+  console.warn('DNS server override skipped:', error.message);
+}
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -18,7 +23,7 @@ const recommendationRoutes = require('./routes/recommendationRoutes');
 const { protect } = require('./middleware/authMiddleware');
 
 const app = express();
-const PORT = 1353;
+const PORT = process.env.PORT || 1353;
 
 app.use(cors());
 app.use(express.json());
@@ -42,6 +47,7 @@ const manualPaymentRoutes = require('./routes/manualPaymentRoutes');
 app.use('/api/manual-payments', manualPaymentRoutes);
 // ===== end Manual Payments =====
 
+// Member-1, Rifat (Shared Route Mounts - Auth, Admin, Orders)
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/orders', orderRoutes);
@@ -53,6 +59,7 @@ app.use('/api/earnings', earningsRoutes);
 app.use('/api/weather', weatherRoutes);
 app.use('/api/recommendations', recommendationRoutes);
 
+// Member-1, Rifat (Default Admin Seeder)
 async function seedDefaultAdmin() {
   const adminExists = await User.exists({ email: 'admin@agromarket.com' });
   if (adminExists) return;
@@ -81,6 +88,7 @@ mongoose.connect('mongodb+srv://rifatfarzadazad9_db_user:0nIpQtFYUagcsC9I@cluste
 // ==========================================
 
 // 1. Create a new crop listing
+// Member-1, Rifat (Module 1 - Listing CRUD: Create/Read/Update/Delete)
 app.post('/api/listings', protect, async (req, res) => {
   if (req.user.role !== 'farmer' && req.user.role !== 'admin') {
     return res.status(403).json({ message: 'Only farmers can create crop listings.' });
@@ -105,6 +113,7 @@ app.post('/api/listings', protect, async (req, res) => {
 });
 
 // 2. Get all active crop listings
+// Member-1, Rifat (Module 1 - Listing CRUD: Create/Read/Update/Delete)
 app.get('/api/listings', async (req, res) => {
   try {
     const query = req.query.farmerId ? { farmerId: req.query.farmerId } : {};
@@ -116,6 +125,7 @@ app.get('/api/listings', async (req, res) => {
 });
 
 // 3. Update an existing crop listing
+// Member-1, Rifat (Module 1 - Listing CRUD: Create/Read/Update/Delete)
 app.put('/api/listings/:id', protect, async (req, res) => {
   try {
     const listingFilter = req.user.role === 'admin'
@@ -141,6 +151,7 @@ app.put('/api/listings/:id', protect, async (req, res) => {
 });
 
 // 4. Delete a crop listing
+// Member-1, Rifat (Module 1 - Listing CRUD: Create/Read/Update/Delete)
 app.delete('/api/listings/:id', protect, async (req, res) => {
   try {
     if (req.user.role !== 'farmer' && req.user.role !== 'admin') {
@@ -162,6 +173,7 @@ app.delete('/api/listings/:id', protect, async (req, res) => {
 // ==========================================
 
 // 5. Search produce by crop type & max radius (km)
+// Member-1, Rifat (Module 2 - Geo-Spatial Nearby & Filter Search)
 app.get('/api/listings/search/nearby', async (req, res) => {
   try {
     const { lng, lat, radiusKm = 50, cropType } = req.query;
@@ -206,6 +218,7 @@ app.get('/api/listings/search/nearby', async (req, res) => {
 });
 
 // 6. Filter active listings by district and max price
+// Member-1, Rifat (Module 2 - Geo-Spatial Nearby & Filter Search)
 app.get('/api/listings/search/filter', async (req, res) => {
   try {
     const { district, maxPrice } = req.query;
@@ -226,6 +239,7 @@ app.get('/api/listings/search/filter', async (req, res) => {
   }
 });
 
+// Member-1, Rifat (Module 2 - Geo-Spatial Nearby & Filter Search)
 function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -234,6 +248,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Server error.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Agro Marketplace Server running on http://127.0.0.1:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Agro Marketplace Server running on port ${PORT}`);
 });

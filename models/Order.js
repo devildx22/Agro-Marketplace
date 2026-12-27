@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// Member-1, Rifat (Module 3B - Order Schema & 4-Stage Delivery Status Enum)
 const orderSchema = new mongoose.Schema({
   listingId: { type: mongoose.Schema.Types.ObjectId, ref: 'Produce', required: true },
   produceId: { type: mongoose.Schema.Types.ObjectId, ref: 'Produce' },

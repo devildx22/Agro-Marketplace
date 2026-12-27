@@ -8,6 +8,7 @@ const statusStyles = {
   rejected: 'bg-rose-100 text-rose-800',
 }
 
+// Member-1, Rifat (Shared Admin - User Approval/Rejection Dashboard & updatingId Lock)
 function AdminDashboard() {
   const [filter, setFilter] = useState('all')
   const [users, setUsers] = useState([])
@@ -32,6 +33,7 @@ function AdminDashboard() {
     }
   }, [filter])
 
+  // Member-1, Rifat (Shared Admin - User Approval/Rejection Dashboard & updatingId Lock)
   async function updateStatus(userId, status) {
     setUpdatingId(userId)
     setError('')
@@ -52,6 +54,7 @@ function AdminDashboard() {
 
   return (
     <section>
+      {/* Member-1, Rifat (Shared Admin - User Approval/Rejection Dashboard & updatingId Lock) */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="text-sm font-semibold uppercase tracking-wider text-emerald-700">Marketplace control</span>

@@ -27,6 +27,7 @@ function ProtectedRoute({ user, role, children }) {
   return children
 }
 
+// Member-1, Rifat (Routing - Single Suspense Routes & Lazy-Loaded BuyerDashboard)
 function App() {
   const [user, setUser] = useState(getAuthenticatedUser)
 

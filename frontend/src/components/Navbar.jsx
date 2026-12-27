@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { getAuthenticatedUser, getDashboardPath } from '../utils/auth'
 
+// Member-1, Rifat (UI - Auth-Aware Navbar Preserving Session on Logo Click)
 function Navbar({ onLogout }) {
   const navigate = useNavigate()
   const location = useLocation()

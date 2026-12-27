@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// Member-1, Rifat (Module 1 & 2 - Produce Schema & 2dsphere GeoJSON Index)
 const produceSchema = new mongoose.Schema({
   farmerId: { type: String, required: true },
   farmerName: { type: String, required: true },

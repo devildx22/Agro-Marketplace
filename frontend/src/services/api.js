@@ -1,9 +1,11 @@
 import axios from 'axios'
 
+// Member-1, Rifat (API Client - Axios Instance & JWT Bearer Interceptor)
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:1353/api',
+  baseURL: (import.meta.env.VITE_API_URL || 'http://127.0.0.1:1353/api').replace(/\/+$/, ''),
 })
 
+// Member-1, Rifat (API Client - Axios Instance & JWT Bearer Interceptor)
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) {

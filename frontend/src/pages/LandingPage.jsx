@@ -26,11 +26,13 @@ const features = [
   },
 ]
 
+// Member-1, Rifat (UI - Public Landing Page with Role-Aware CTAs)
 function LandingPage() {
   const authenticatedUser = getAuthenticatedUser()
 
   return (
     <div className="space-y-16 pb-8">
+      {/* Member-1, Rifat (UI - Public Landing Page with Role-Aware CTAs) */}
       <section className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-700 px-6 py-14 text-white shadow-xl sm:px-12 sm:py-20 lg:px-16">
         <div aria-hidden="true" className="absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full border-[40px] border-white/5" />
         <div aria-hidden="true" className="absolute -bottom-36 right-1/4 -z-10 h-80 w-80 rounded-full bg-lime-300/10 blur-3xl" />

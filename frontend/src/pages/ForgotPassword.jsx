@@ -4,6 +4,7 @@ import api from '../services/api'
 
 const inputClass = 'mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100'
 
+// Member-1, Rifat (Password Reset - 2-Step Phone OTP UI, Raw 6-Digit Input & Auto-Fill)
 function ForgotPassword() {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
@@ -21,6 +22,7 @@ function ForgotPassword() {
 
   useEffect(() => () => window.clearTimeout(redirectTimer.current), [])
 
+  // Member-1, Rifat (Password Reset - 2-Step Phone OTP UI, Raw 6-Digit Input & Auto-Fill)
   async function requestCode(event) {
     event.preventDefault()
     setError('')
@@ -40,6 +42,7 @@ function ForgotPassword() {
     }
   }
 
+  // Member-1, Rifat (Password Reset - 2-Step Phone OTP UI, Raw 6-Digit Input & Auto-Fill)
   async function resetPassword(event) {
     event.preventDefault()
     setError('')
@@ -76,6 +79,7 @@ function ForgotPassword() {
 
   return (
     <section className="mx-auto max-w-md">
+      {/* Member-1, Rifat (Password Reset - 2-Step Phone OTP UI, Raw 6-Digit Input & Auto-Fill) */}
       <div className="mb-7 text-center">
         <span className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
           Account recovery · Step {step} of 2

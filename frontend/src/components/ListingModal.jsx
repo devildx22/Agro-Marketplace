@@ -3,6 +3,7 @@ import api from '../services/api'
 
 const fieldClass = 'mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100'
 
+// Member-1, Rifat (Module 1 - Add/Edit Crop Listing Modal)
 function ListingModal({ farmer, listing, onClose, onSaved }) {
   const existingCoordinates = listing?.location?.coordinates
     || farmer.location?.coordinates

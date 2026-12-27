@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import api from '../services/api'
 import { getAuthenticatedUser, getDashboardPath } from '../utils/auth'
 
+// Member-1, Rifat (Shared Auth - Login Page, Redirect & Forgot Password Link)
 function Login({ onLogin }) {
   const navigate = useNavigate()
   const storedUser = getAuthenticatedUser()
@@ -35,6 +36,7 @@ function Login({ onLogin }) {
 
   return (
     <section className="mx-auto max-w-md">
+      {/* Member-1, Rifat (Shared Auth - Login Page, Redirect & Forgot Password Link) */}
       <div className="mb-7 text-center">
         <span className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">Welcome back</span>
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">Sign in to Agro</h1>

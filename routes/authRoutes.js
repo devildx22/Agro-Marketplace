@@ -7,11 +7,13 @@ const { JWT_SECRET, protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
+// Member-1, Rifat (Password Reset - 2-Step Phone OTP Forgot/Reset)
 function maskPhone(phone) {
   if (phone.length <= 5) return '*'.repeat(phone.length);
   return `${phone.slice(0, 3)}${'*'.repeat(phone.length - 5)}${phone.slice(-2)}`;
 }
 
+// Member-1, Rifat (Shared Auth - Register, Login & Profile)
 router.post('/register', async (req, res, next) => {
   const {
     name,
@@ -77,6 +79,7 @@ router.post('/register', async (req, res, next) => {
   }
 });
 
+// Member-1, Rifat (Password Reset - 2-Step Phone OTP Forgot/Reset)
 router.post('/forgot-password', async (req, res, next) => {
   const { email, phone } = req.body || {};
   if (typeof email !== 'string' || !email.trim() || typeof phone !== 'string' || !phone.trim()) {
@@ -106,6 +109,7 @@ router.post('/forgot-password', async (req, res, next) => {
   }
 });
 
+// Member-1, Rifat (Password Reset - 2-Step Phone OTP Forgot/Reset)
 router.post('/reset-password', async (req, res, next) => {
   const { email, phone, otp, newPassword } = req.body || {};
   if (
@@ -142,6 +146,7 @@ router.post('/reset-password', async (req, res, next) => {
   }
 });
 
+// Member-1, Rifat (Shared Auth - Register, Login & Profile)
 router.post('/login', async (req, res, next) => {
   const { email, password } = req.body || {};
   if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
@@ -175,6 +180,7 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
+// Member-1, Rifat (Shared Auth - Register, Login & Profile)
 router.get('/me', protect, (req, res) => {
   res.status(200).json(req.user);
 });

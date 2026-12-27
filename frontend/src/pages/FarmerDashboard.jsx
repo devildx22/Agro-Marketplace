@@ -10,6 +10,7 @@ import api from '../services/api'
 
 const RouteMapModal = lazy(() => import('../components/RouteMapModal'))
 
+// Member-1, Rifat (Module 3B - Farmer Incoming Orders & Delivery Status Controls)
 const deliverySteps = {
   Pending: { next: 'Processing', label: 'Start Processing' },
   Processing: { next: 'Dispatched', label: 'Dispatch Order' },
@@ -66,6 +67,7 @@ function FarmerDashboard() {
     value: listings.reduce((sum, listing) => sum + listing.quantityKg * listing.pricePerKg, 0),
   }), [listings])
 
+  // Member-1, Rifat (Module 1 - Farmer Listing CRUD & KPI Cards)
   function handleListingSaved(savedListing) {
     setListings((current) => {
       const exists = current.some((listing) => listing._id === savedListing._id)
@@ -75,6 +77,7 @@ function FarmerDashboard() {
     })
   }
 
+  // Member-1, Rifat (Module 1 - Farmer Listing CRUD & KPI Cards)
   async function deleteListing(listing) {
     if (!window.confirm(`Delete the ${listing.cropType} listing?`)) return
     setError('')
@@ -100,6 +103,7 @@ function FarmerDashboard() {
     }
   }
 
+  // Member-1, Rifat (Module 3B - Farmer Incoming Orders & Delivery Status Controls)
   async function advanceOrder(order) {
     const nextStep = deliverySteps[order.deliveryStatus]
     if (!nextStep) return
@@ -172,6 +176,7 @@ function FarmerDashboard() {
         <SubscriptionGate><PriceTrends /></SubscriptionGate>
       ) : activeTab === 'listings' ? (
         <div className="pt-6">
+          {/* Member-1, Rifat (Module 1 - Farmer Listing CRUD & KPI Cards) */}
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               ['Active listings', listings.length.toLocaleString()],
@@ -273,6 +278,7 @@ function FarmerDashboard() {
             }
             return (
               <article key={order._id} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm sm:p-6">
+                {/* Member-1, Rifat (Module 3B - Farmer Incoming Orders & Delivery Status Controls) */}
                 <div className="flex flex-col justify-between gap-4 sm:flex-row">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -289,6 +295,7 @@ function FarmerDashboard() {
                   </button>
                 </div>
                 <div className="mt-5">
+                  {/* Member-1, Rifat (Module 3B - Farmer Incoming Orders & Delivery Status Controls) */}
                   <DeliveryTimeline status={order.deliveryStatus} updatedAt={order.updatedAt} />
                 </div>
                 {(order.status || 'Pending') === 'Pending' && (
@@ -297,6 +304,7 @@ function FarmerDashboard() {
                     <button type="button" disabled={updatingOrderId === order._id} onClick={() => decideOrder(order, 'Rejected')} className="rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60">Reject Order</button>
                   </div>
                 )}
+                {/* Member-1, Rifat (Module 3B - Farmer Incoming Orders & Delivery Status Controls) */}
                 {order.status === 'Approved' && nextStep && (
                   <button
                     type="button"
@@ -323,6 +331,7 @@ function FarmerDashboard() {
       )}
       {routeOrder && (
         <Suspense fallback={<p className="fixed inset-0 z-[1100] grid place-items-center bg-slate-950/50 text-white">Loading route map…</p>}>
+          {/* Member-1, Rifat (Module 3B - Farmer Incoming Orders & Delivery Status Controls) */}
           <RouteMapModal route={routeOrder} onClose={() => setRouteOrder(null)} />
         </Suspense>
       )}

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet'
 import { buyerPin, estimateDeliveryMinutes, farmPin, toLeafletPosition } from '../utils/mapHelpers'
 
+// Member-1, Rifat (Module 3A - Interactive Leaflet Route Map Modal)
 function FitRoute({ farmPosition, buyerPosition }) {
   const map = useMap()
 
@@ -12,6 +13,7 @@ function FitRoute({ farmPosition, buyerPosition }) {
   return null
 }
 
+// Member-1, Rifat (Module 3A - Interactive Leaflet Route Map Modal)
 function RouteMapModal({ route, onClose }) {
   const farmCoordinates = route.farmCoordinates
   const buyerCoordinates = route.buyerCoordinates
@@ -22,6 +24,7 @@ function RouteMapModal({ route, onClose }) {
 
   return (
     <div className="fixed inset-0 z-[1100] grid place-items-center overflow-y-auto bg-slate-950/60 p-4">
+      {/* Member-1, Rifat (Module 3A - Interactive Leaflet Route Map Modal) */}
       <section role="dialog" aria-modal="true" aria-labelledby="route-map-title" className="my-auto w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl">
         <div className="flex flex-col justify-between gap-4 bg-emerald-800 px-5 py-4 text-white sm:flex-row sm:items-center sm:px-7">
           <div>

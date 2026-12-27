@@ -5,6 +5,7 @@ import { getAuthenticatedUser, getDashboardPath } from '../utils/auth'
 
 const inputClass = 'mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100'
 
+// Member-1, Rifat (Shared Auth - Registration Page & Auth Redirect)
 function Register() {
   const storedUser = getAuthenticatedUser()
   const [role, setRole] = useState('farmer')
@@ -60,6 +61,7 @@ function Register() {
 
   return (
     <section className="mx-auto max-w-3xl">
+      {/* Member-1, Rifat (Shared Auth - Registration Page & Auth Redirect) */}
       <div className="mb-7 text-center">
         <span className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
           Join the community

@@ -16,6 +16,7 @@ import {
 const RouteMapModal = lazy(() => import('../components/RouteMapModal'))
 const initialFilters = { cropType: '', district: '', maxPrice: '', radiusKm: 50 }
 
+// Member-1, Rifat (Module 3A - Live Leaflet Map & Route Polyline)
 function SelectedRouteBounds({ farmPosition, buyerPosition }) {
   const map = useMap()
   const farmLatitude = farmPosition?.[0]
@@ -35,6 +36,7 @@ function SelectedRouteBounds({ farmPosition, buyerPosition }) {
   return null
 }
 
+// Member-1, Rifat (Module 2 - Geo-Spatial Radius Search & Order Placement)
 function makeSearchParams(profile, filters) {
   const coordinates = profile?.location?.coordinates || [90.4125, 23.8103]
   const params = {
@@ -143,6 +145,7 @@ function BuyerDashboard() {
     setFilters((current) => ({ ...current, [event.target.name]: event.target.value }))
   }
 
+  // Member-1, Rifat (Module 2 - Geo-Spatial Radius Search & Order Placement)
   async function searchProduce(event) {
     event.preventDefault()
     setSearching(true)
@@ -164,6 +167,7 @@ function BuyerDashboard() {
     }
   }
 
+  // Member-1, Rifat (Module 2 - Geo-Spatial Radius Search & Order Placement)
   async function resetFilters() {
     setFilters(initialFilters)
     setSearching(true)
@@ -181,6 +185,7 @@ function BuyerDashboard() {
     }
   }
 
+  // Member-1, Rifat (Module 3B - Buyer Order Tracking & Delivery Timeline)
   async function refreshOrders() {
     setRefreshingOrders(true)
     setError('')
@@ -204,6 +209,7 @@ function BuyerDashboard() {
     }
   }
 
+  // Member-1, Rifat (Module 2 - Geo-Spatial Radius Search & Order Placement)
   async function placeOrder(listing) {
     const quantityKg = Number(quantities[listing._id] || 1)
     if (!Number.isFinite(quantityKg) || quantityKg <= 0 || quantityKg > listing.quantityKg) {
@@ -234,6 +240,7 @@ function BuyerDashboard() {
     }
   }
 
+  // Member-1, Rifat (Module 3A - Live Leaflet Map & Route Polyline)
   function listingRoute(listing) {
     return {
       farmCoordinates: listing.location.coordinates,
@@ -299,6 +306,7 @@ function BuyerDashboard() {
               setToast(`Crop set to ${cropType}. Press Search nearby to see listings.`)
             }}
           />
+          {/* Member-1, Rifat (Module 2 - Geo-Spatial Radius Search & Order Placement) */}
           <form onSubmit={searchProduce} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <label className="text-xs font-semibold text-slate-600">
@@ -352,6 +360,7 @@ function BuyerDashboard() {
                       <span className="text-slate-600">Stock <strong className="text-slate-900">{listing.quantityKg} kg</strong></span>
                       <span className="text-slate-600">Price <strong className="text-slate-900">৳{listing.pricePerKg}/kg</strong></span>
                     </div>
+                    {/* Member-1, Rifat (Module 2 - Geo-Spatial Radius Search & Order Placement) */}
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                       <button type="button" onClick={() => setSelectedListingId(listing._id)} className="text-xs font-semibold text-emerald-800 hover:underline">
                         Show Route on Map
@@ -382,6 +391,7 @@ function BuyerDashboard() {
               })}
             </div>
 
+            {/* Member-1, Rifat (Module 3A - Live Leaflet Map & Route Polyline) */}
             <div className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm xl:sticky xl:top-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
                 <div>
@@ -429,6 +439,7 @@ function BuyerDashboard() {
         </div>
       ) : (
         <div className="pt-6">
+          {/* Member-1, Rifat (Module 3B - Buyer Order Tracking & Delivery Timeline) */}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-bold text-slate-900">Your orders</h2>
@@ -502,6 +513,7 @@ function BuyerDashboard() {
                       </div>
                     </div>
                     <div className="mt-5">
+                      {/* Member-1, Rifat (Module 3B - Buyer Order Tracking & Delivery Timeline) */}
                       <DeliveryTimeline status={order.deliveryStatus} updatedAt={order.updatedAt} />
                     </div>
                   </article>

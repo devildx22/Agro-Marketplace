@@ -8,6 +8,7 @@ const { sendEmail } = require('../utils/sendEmail');
 const router = express.Router();
 const deliveryStatuses = ['Pending', 'Processing', 'Dispatched', 'Delivered'];
 
+// Member-1, Rifat (Module 3A - Haversine Distance Calculation)
 function calculateDistanceKm([lng1, lat1], [lng2, lat2]) {
   const toRadians = (degrees) => degrees * Math.PI / 180;
   const latitudeDifference = toRadians(lat2 - lat1);
@@ -32,11 +33,12 @@ function notifyUser(userId, subject, text) {
   if (!mongoose.isValidObjectId(userId)) return;
   User.findById(userId).select('email')
     .then((user) => (user?.email ? sendEmail({ to: user.email, subject, text }) : null))
-    .catch(() => {});
+    .catch((error) => console.warn('[email notification skipped]', error.message));
 }
 
 router.use(protect);
 
+// Member-1, Rifat (Module 3B - Place Order with Atomic Stock Deduction & Rollback)
 router.post('/', async (req, res, next) => {
   if (req.user.role !== 'buyer') {
     return res.status(403).json({ message: 'Only buyers can place orders.' });
@@ -100,6 +102,7 @@ router.post('/', async (req, res, next) => {
   }
 });
 
+// Member-1, Rifat (Module 3B - Role-Scoped My Orders Endpoint)
 router.get('/my-orders', async (req, res, next) => {
   if (!['buyer', 'farmer'].includes(req.user.role)) {
     return res.status(403).json({ message: 'Only buyers and farmers can view their orders.' });
@@ -197,6 +200,7 @@ Buyer: ${esc(order.buyerName)}<br>Farmer: ${esc(order.farmerName)}<br>Status: ${
 });
 
 // delivery status tracking (after farmer approval)
+// Member-1, Rifat (Module 3B - 4-Stage Delivery Status Update)
 router.put('/:id/status', async (req, res, next) => {
   const { deliveryStatus } = req.body || {};
   if (!deliveryStatuses.includes(deliveryStatus)) {

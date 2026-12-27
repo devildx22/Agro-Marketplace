@@ -1,5 +1,6 @@
 import L from 'leaflet'
 
+// Member-1, Rifat (Module 3A - Leaflet SVG Markers, Coordinate Swap, Haversine & ETA Helpers)
 function createPin(color) {
   return L.divIcon({
     className: 'agro-map-pin',
@@ -13,10 +14,12 @@ function createPin(color) {
 export const farmPin = createPin('#15803d')
 export const buyerPin = createPin('#2563eb')
 
+// Member-1, Rifat (Module 3A - Leaflet SVG Markers, Coordinate Swap, Haversine & ETA Helpers)
 export function toLeafletPosition(coordinates) {
   return [coordinates[1], coordinates[0]]
 }
 
+// Member-1, Rifat (Module 3A - Leaflet SVG Markers, Coordinate Swap, Haversine & ETA Helpers)
 export function calculateDistanceKm([lng1, lat1], [lng2, lat2]) {
   const toRadians = (degrees) => degrees * Math.PI / 180
   const latitudeDifference = toRadians(lat2 - lat1)
@@ -29,6 +32,7 @@ export function calculateDistanceKm([lng1, lat1], [lng2, lat2]) {
   return Math.round(distance * 10) / 10
 }
 
+// Member-1, Rifat (Module 3A - Leaflet SVG Markers, Coordinate Swap, Haversine & ETA Helpers)
 export function estimateDeliveryMinutes(distanceKm) {
   return Math.ceil((distanceKm / 35) * 60) + 20
 }

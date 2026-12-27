@@ -3,6 +3,7 @@ const User = require('../models/User');
 
 const JWT_SECRET = 'agromarket_cse471_secret_key_2026';
 
+// Member-1, Rifat (Security - JWT protect & adminOnly Middleware)
 async function protect(req, res, next) {
   const authorization = req.headers.authorization;
   const token = authorization?.startsWith('Bearer ')
@@ -33,6 +34,7 @@ async function protect(req, res, next) {
   }
 }
 
+// Member-1, Rifat (Security - JWT protect & adminOnly Middleware)
 function adminOnly(req, res, next) {
   if (req.user?.role !== 'admin') {
     return res.status(403).json({ message: 'Admin access required.' });
